@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Vision Challenge 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="bgDecor"></div>
+
+<div id="app">
+  <div class="progress" id="progressDots"></div>
+
+  <div class="stage">
+
+    <!-- PAGE 1: NAME -->
+    <section class="page active" id="page-name" data-route="name">
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <div class="bigIcon" data-mascot="true"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageBody">
+        <input type="text" id="inputName" placeholder="Type your name" maxlength="30" autocomplete="off">
+        <div class="errMsg" id="errName"></div>
+      </div>
+      <button class="ctaBtn" id="btnName">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 2: AGE -->
+    <section class="page" id="page-age" data-route="age">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <div class="bigIcon" data-mascot="true"></div>
+      <h1 class="pageTitle" id="ageTitle"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageGifWrap" id="gif-age"></div>
+      <div class="pageBody">
+        <input type="number" id="inputAge" placeholder="Your age" min="1" max="120" inputmode="numeric">
+        <div class="errMsg" id="errAge"></div>
+      </div>
+      <button class="ctaBtn" id="btnAge">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 3: HEIGHT -->
+    <section class="page" id="page-height" data-route="height">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <div class="bigIcon" data-mascot="true"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageBody">
+        <input type="number" id="inputHeight" placeholder="Height in cm" min="50" max="250" inputmode="numeric">
+        <div class="errMsg" id="errHeight"></div>
+      </div>
+      <button class="ctaBtn" id="btnHeight">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 4: CUTEST -->
+    <section class="page" id="page-cutest" data-route="cutest">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="cutestGifWrap" id="cutestGifWrap"></div>
+      <div class="pageBody">
+        <div class="twoCards" id="cutestGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: PROPOSE -->
+    <section class="page" id="page-propose" data-route="propose">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" id="proposeSub"></p>
+      <div class="pageGifWrap" id="gif-propose"></div>
+      <div class="proposeZone" id="proposeZone">
+        <button class="yesBtn" id="yesBtn"></button>
+        <button class="noBtn" id="noBtn"></button>
+      </div>
+      <p class="proposeHint" data-field="hint"></p>
+    </section>
+
+    <!-- PAGE 6: SCHEDULE -->
+    <section class="page" id="page-schedule" data-route="schedule">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageGifWrap" id="gif-schedule"></div>
+      <div class="calWrap">
+        <div class="calHead">
+          <button class="calNav" id="calPrev"><span class="icon" data-icon="chevronLeft"></span></button>
+          <span class="monthLbl" id="calMonthLbl"></span>
+          <button class="calNav" id="calNext"><span class="icon" data-icon="chevronRight"></span></button>
+        </div>
+        <div class="calGrid" id="calGrid"></div>
+      </div>
+
+      <div class="slotsLabel"><span class="icon" data-icon="clock"></span><span>Pick a time</span></div>
+      <div class="slots" id="slotsWrap"></div>
+
+      <div class="manualTimeWrap">
+        <div class="manualTimeRow">
+          <span style="font-size:12.5px;color:var(--text-soft);">Or pick an exact time:</span>
+          <select class="timeSelect" id="manualHour"></select>
+          <select class="timeSelect" id="manualMinute"></select>
+        </div>
+      </div>
+
+      <button class="ctaBtn hidden" id="btnSchedule">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 7: DRINKS -->
+    <section class="page" id="page-drinks" data-route="drinks">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageGifWrap" id="gif-drinks"></div>
+      <div class="grid2x2" id="drinksGrid"></div>
+      <button class="ctaBtn hidden" id="btnDrinks">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 8: FOOD -->
+    <section class="page" id="page-food" data-route="food">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageGifWrap" id="gif-food"></div>
+      <div class="grid2x2" id="foodGrid"></div>
+      <button class="ctaBtn hidden" id="btnFood">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 9: FLOWER -->
+    <section class="page" id="page-flower" data-route="flower">
+      <button class="backBtn" data-back><span class="icon" data-icon="chevronLeft"></span></button>
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="pageTitle" data-field="title"></h1>
+      <p class="pageSub" data-field="sub"></p>
+      <div class="pageGifWrap" id="gif-flower"></div>
+      <div class="grid2x2" id="flowerGrid"></div>
+      <button class="ctaBtn hidden" id="btnFlower">
+        <span>Continue</span>
+        <span class="icon" data-icon="arrowRight"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 10: FINAL -->
+    <section class="page" id="page-final" data-route="final">
+      <div class="eyebrow">All done</div>
+      <h1 class="pageTitle" id="finalTitle"></h1>
+      <p class="pageSub" id="finalSub"></p>
+      <div class="finalGifWrap" id="finalGifWrap" style="display:none;"></div>
+      <div class="countWrap" id="countWrap">
+        <div class="countBox"><span class="num" id="cD">--</span><span class="lbl">days</span></div>
+        <div class="countBox"><span class="num" id="cH">--</span><span class="lbl">hrs</span></div>
+        <div class="countBox"><span class="num" id="cM">--</span><span class="lbl">min</span></div>
+        <div class="countBox"><span class="num" id="cS">--</span><span class="lbl">sec</span></div>
+      </div>
+      <div class="recap" id="recapWrap"></div>
+      <p class="finalMsg" id="finalMsg"></p>
+      <p class="closingMsg" id="closingMsg"></p>
+      <button class="ctaBtn surpriseBtn" id="btnSurprise">
+        <span>Click here to surprise</span>
+        <span class="icon" data-icon="sparkles"></span>
+      </button>
+      <p class="submitStatus" id="submitStatus"></p>
+    </section>
+
+  </div>
+
+  <div class="mascotWrap">
+    <div class="mascotEmo" data-mascot="true"></div>
+    <div class="speechBubble" id="mascotText"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modalOverlay" id="infoModal">
+  <div class="modalBox">
+    <span class="modalIcon" data-mascot="true"></span>
+    <h3 id="modalText"></h3>
+    <p id="modalSubText"></p>
+    <button class="ctaBtn" id="modalContinue" style="margin-top:0;">
+      <span>Continue</span>
+      <span class="icon" data-icon="arrowRight"></span>
+    </button>
+  </div>
+</div>
+
+<script src="mock-data.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

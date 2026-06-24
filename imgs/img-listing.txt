@@ -1,0 +1,6 @@
+Folder PATH listing for volume System
+Volume serial number is 000001C4 A876:A25A
+C:\USERS\THARA\DOWNLOADS\DATE\IMGS\IMG
+Invalid path - \USERS\THARA\DOWNLOADS\DATE\IMGS\IMG
+No subfolders exist 
+
